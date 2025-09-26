@@ -1,0 +1,58 @@
+{
+  "version": "0.1.0",
+  "name": "phoenix_clean",
+  "instructions": [
+    {
+      "name": "init",
+      "accounts": [
+        { "name": "admin", "isMut": true, "isSigner": true },
+        { "name": "config", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "feeBps", "type": "u16" },
+        { "name": "treasury", "type": "publicKey" }
+      ]
+    },
+    {
+      "name": "recordCleanup",
+      "accounts": [
+        { "name": "config", "isMut": false, "isSigner": false },
+        { "name": "user", "isMut": true, "isSigner": true },
+        { "name": "treasury", "isMut": true, "isSigner": false },
+        { "name": "userEntry", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "actions", "type": "u64" },
+        { "name": "proof", "type": { "array": ["u8", 32] } }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "isInitialized", "type": "bool" },
+          { "name": "admin", "type": "publicKey" },
+          { "name": "treasury", "type": "publicKey" },
+          { "name": "feeBps", "type": "u16" }
+        ]
+      }
+    },
+    {
+      "name": "userEntry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "user", "type": "publicKey" },
+          { "name": "entries", "type": "u64" },
+          { "name": "lastUpdate", "type": "i64" },
+          { "name": "lastProof", "type": { "array": ["u8", 32] } }
+        ]
+      }
+    }
+  ]
+}
