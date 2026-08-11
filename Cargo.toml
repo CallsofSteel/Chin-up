@@ -1,0 +1,7 @@
+[workspace]
+members = [
+  "programs/phoenix-clean"
+]
+
+[profile.release]
+override-checks = true
